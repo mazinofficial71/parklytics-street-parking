@@ -1,6 +1,6 @@
 # 🅿️ Parklytics — Street Parking Intelligent System
 
-An intelligent urban transport solution that uses **machine learning, data analytics, and crowdsourcing** to optimize street parking and reduce traffic congestion in coastal cities.
+An academic team mini-project prototype that estimates the probability of finding free street parking by area — where Kerala has no marked parking slots — using **simulated GPS and historical data**, a Flask backend and a Flutter app. All data in this prototype is synthetic; it has not been deployed or tested with real users.
 
 > Academic Project | B.Tech in Artificial Intelligence & Data Science | MES College of Engineering, Kerala
 
@@ -8,7 +8,7 @@ An intelligent urban transport solution that uses **machine learning, data analy
 
 ## 🚀 Demo
 
-### 📹 Live App Demo
+### 📹 App Demo
 > [▶️ Watch the full demo video](docs/demo.mp4)
 
 ---
@@ -19,7 +19,9 @@ An intelligent urban transport solution that uses **machine learning, data analy
 
 ---
 
-### 📊 Performance Results
+### 📊 Simulation Outputs
+
+> The charts below come from the synthetic dataset used in this prototype, not from real-world measurement.
 
 | Time-to-Park Reduction | Predicted vs Actual Occupancy | System Latency |
 |:---:|:---:|:---:|
@@ -30,23 +32,22 @@ An intelligent urban transport solution that uses **machine learning, data analy
 ## 🧠 How It Works
 
 1. **30 days of synthetic parking data** generated across 5 Kozhikode road segments
-2. **Flask REST API** serves real-time occupancy predictions to mobile clients
-3. **Crowdsourced events** from mobile users (parking detected / Bluetooth disconnect) update live state
+2. **Flask REST API** serves occupancy estimates from the simulated data to mobile clients
+3. **Simulated crowdsourced events** (parking detected / Bluetooth disconnect) update the prototype's state — designed so real user reports could feed it later
 4. **IQR statistical filtering** removes occupancy anomalies before prediction
-5. **Confidence scoring** blends historical probability (70%) with live signals (30%)
-6. **User feedback loop** adjusts predictions based on real-world outcomes
+5. **Confidence scoring** blends historical probability (70%) with simulated live signals (30%)
+6. **User feedback loop** is designed to adjust predictions based on reported outcomes
 
 ---
 
-## 📊 Key Results
+## 📊 Prototype Scope
 
 | Metric | Value |
 |---|---|
-| Parking search time reduction | **37.8%** average across peak hours |
-| Evening peak (6 PM) efficiency gain | **45.2%** faster |
 | AI Model MAE | **~1.2 spots** |
 | API response time (100 users) | **< 50ms** |
-| Roads monitored | **5 segments** in Kozhikode, Kerala |
+| Road segments in simulation | **5 segments** in Kozhikode, Kerala |
+| Data | **30 days of synthetic parking data** |
 
 ---
 
@@ -79,13 +80,13 @@ parklytics/
 │
 ├── utils/
 │   ├── data_cleaning.py             # IQR filtering & outlier removal
-│   ├── occupancy_update.py          # Live state, confidence scoring, status labels
+│   ├── occupancy_update.py          # Simulated state, confidence scoring, status labels
 │   └── parking_events.py            # Event handling, GPS mapping, feedback logging
 │
 ├── data/
 │   ├── data_generator.py            # Generates 30-day synthetic parking dataset
 │   ├── parking_history.csv          # Generated historical occupancy data
-│   └── parking_events.csv           # Live crowdsourced event log
+│   └── parking_events.csv           # Simulated crowdsourced event log
 │
 ├── analysis/
 │   ├── generate_graphs.py           # Presentation graph generator
@@ -161,7 +162,7 @@ flutter run
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Health check |
-| GET | `/get-current-status` | Returns live occupancy for all roads |
+| GET | `/get-current-status` | Returns simulated occupancy for all roads |
 | POST | `/parking-event` | Ingests crowdsourced parking event |
 | POST | `/submit-feedback` | Records user feedback on availability |
 
